@@ -1,6 +1,7 @@
 ---
 name: naming
 description: Derives the canonical kebab-case name for a skill or spec file by applying four inference rules (output, identity, judgment, compound) and checking against CANNOT constraints. Use before naming any new skill or spec file.
+skill-closure-kind: derivation
 ---
 
 # naming
