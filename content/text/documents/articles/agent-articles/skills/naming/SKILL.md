@@ -1,14 +1,14 @@
 ---
 name: naming
-description: Derives the canonical kebab-case name for a skill or spec file by applying four inference rules (output, identity, judgment, compound) and checking against CANNOT constraints. Use before naming any new skill or spec file.
+description: "Choose a lowercase, hyphenated name for a skill or specification. Use the first rule that matches and check the exclusions."
 skill-closure-kind: derivation
 ---
 
-# naming
+# Choose a lowercase, hyphenated name for a skill or specification
 
 Given: `unit` — a unit of work or mathematical object that needs a name.
 
-Inference rules (apply in order; use the first that fires):
+Inference rules (apply in order. Use the first that fires):
 
 1. **Output rule.** If the unit produces a named artifact or transformed state: the name IS that artifact or state. Express as a noun or verb+noun compound in kebab-case. (`write-spec-file`, `classified-claims`, `reformed-unit`)
 
