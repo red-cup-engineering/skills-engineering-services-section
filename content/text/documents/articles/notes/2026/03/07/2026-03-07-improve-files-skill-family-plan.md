@@ -23,24 +23,22 @@ tags:
 ## Problem
 
 The repository has thousands of files at varying levels of completeness.
-Some have rich frontmatter, typed relations, and well-structured body
-content. Others have no frontmatter at all. Currently, quality
-assessment is qualitative (the assess-page skill produces prose
-reports) and improvement is ad-hoc. There is no way to answer "what is
-the weakest file in this directory?" computationally, and no systematic
-way to improve files from weakest to strongest.
+Some have rich frontmatter, typed relations, and well-structured body content.
+Others have no frontmatter at all.
+Currently, quality assessment is qualitative (the assess-page skill produces prose reports) and improvement is ad-hoc.
+There is no way to answer "what is the weakest file in this directory?"
+computationally, and no systematic way to improve files from weakest to strongest.
 
 ## Goal
 
-A computable file quality score and a family of skills that use it to
-find and improve files, starting with the weakest.
+A computable file quality score and a family of skills that use it to find and improve files, starting with the weakest.
 
 ## Design
 
 ### File quality score
 
-Quality is relational (see `general/terms/quality.md`): a file's
-quality emerges from its relations to the rest of the repository.
+Quality is relational (see `general/terms/quality.md`):
+a file's quality emerges from its relations to the rest of the repository.
 The score measures observable relations across dimensions:
 
 **Dimension 1: Frontmatter completeness** (0-7 points, mechanical)
@@ -66,9 +64,12 @@ The score measures observable relations across dimensions:
 
 **Total: 0-14 points.**
 
-A file scoring 0-3 is "weak." 4-7 is "developing." 8-11 is
-"established." 12-14 is "strong." These names are descriptive, not
-evaluative — they describe the file's observable relational density.
+A file scoring 0-3 is "weak."
+4-7 is "developing."
+8-11 is "established."
+12-14 is "strong."
+These names are descriptive, not evaluative —
+they describe the file's observable relational density.
 
 ### The skill family
 
@@ -84,30 +85,31 @@ The improvement skills form a constellation:
 | `infer-tags` | single file | Generate tags from body content via local model |
 | `infer-type` | single file | Classify file type from content via local model |
 
-Each improvement skill is a leaf operation. `improve-file` composes
-them. `improve-weakest-file` selects a file and delegates to
-`improve-file`.
+Each improvement skill is a leaf operation.
+`improve-file` composes them.
+`improve-weakest-file` selects a file and delegates to `improve-file`.
 
 ### Progressive automation (policy 001)
 
-The quality score is entirely mechanical — a script can compute it
-with no inference. The improvement operations split into:
-- **Mechanical** (script): add missing date-created from git, fix
-  deprecated fields (already in enrich-triage.py)
-- **Delegable** (local model): infer description, tags, type from
-  content (infer-triage-frontmatter.py does this for triage)
+The quality score is entirely mechanical —
+a script can compute it with no inference.
+The improvement operations split into:
+- **Mechanical** (script):
+  add missing date-created from git, fix deprecated fields (already in enrich-triage.py)
+- **Delegable** (local model):
+  infer description, tags, type from content (infer-triage-frontmatter.py does this for triage)
 - **Inference** (Claude): semantic relation fields, body improvements,
   integration improvements
 
-The score script is the foundation. It tells the agent what to do
-without the agent having to read every file.
+The score script is the foundation.
+It tells the agent what to do without the agent having to read every file.
 
 ## Phases
 
 ### Phase 1: Score infrastructure
 - [ ] Write `file-quality-score` concept (formal definition)
-- [ ] Build `scripts/score-file.py` — compute score for one file or
-  directory, output JSON
+- [ ] Build `scripts/score-file.py` —
+  compute score for one file or directory, output JSON
 - [ ] Add `score_files` tool to MCP server (wraps the script)
 
 ### Phase 2: Leaf improvement skills
